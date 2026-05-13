@@ -1,1 +1,33 @@
-<p>canvas works!</p>
+<div class="canvas-container">
+  <!-- Toolbar for controls -->
+  <div class="toolbar">
+    <div class="control-group">
+      <label>Color: </label>
+      <input type="color" [(ngModel)]="strokeColor" [disabled]="isEraser">
+    </div>
+
+    <div class="control-group">
+      <label>Size: </label>
+      <input type="range" min="1" max="50" [(ngModel)]="lineWidth">
+      <span>{{ lineWidth }}px</span>
+    </div>
+
+    <div class="control-group">
+      <button (click)="toggleEraser()" [class.active]="isEraser">
+        {{ isEraser ? 'Brush Mode' : 'Eraser Mode' }}
+      </button>
+    </div>
+
+    <div class="control-group">
+      <button (click)="clearCanvas()">Clear Canvas</button>
+    </div>
+  </div>
+
+  <!-- Drawing Area -->
+  <canvas #drawingCanvas 
+    (mousedown)="startDrawing($event)" 
+    (mousemove)="draw($event)" 
+    (mouseup)="stopDrawing()" 
+    (mouseleave)="stopDrawing()">
+  </canvas>
+</div>
